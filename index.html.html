@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuesioner Penilaian Pakar</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ================= Tampilan dasar (gaya formulir Google) ================= */
+:root{color-scheme:light;--tema:#0b5d7a;--tema2:#e3eff3;--latar:#e9f2f5;--teks:#202124;--abu:#5f6368;--garis:#dadce0;--merah:#d93025;--merahbg:#fce8e6;--hijau:#188038;--hijaubg:#e6f4ea;--kuning:#fef7e0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--latar);color:var(--teks);font:15px/1.6 Roboto,Arial,Helvetica,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--tema);outline-offset:2px}
+.form{max-width:770px;margin:0 auto;padding:12px 12px 40px}
+.card{background:#fff;border:1px solid var(--garis);border-radius:8px;padding:22px 24px;margin:12px 0}
+.card.err{border-color:var(--merah)}
+.wajib{color:var(--merah)}
+.pesan-err{display:none;color:var(--merah);font-size:13px;margin-top:10px}
+.card.err .pesan-err{display:block}
+h1{font-size:26px;line-height:1.25;font-weight:400;margin:0 0 10px}
+h2{font-size:20px;font-weight:400;margin:0 0 6px}
+.q{font-size:16px;margin:0 0 12px}
+.ket{font-size:14px;color:var(--abu);margin:6px 0 0}
+p{margin:0 0 10px}
+.kecil{font-size:13px;color:var(--abu)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--garis)}
+th{font-weight:500;color:var(--abu)}
+.gulir{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+details{max-width:100%;overflow:hidden}
+details summary{cursor:pointer;color:var(--tema);font-weight:500}
+details[open] summary{margin-bottom:10px}
+
+/* Kartu judul halaman pertama */
+.pita{height:10px;background:var(--tema);border-radius:8px 8px 0 0;margin:-23px -25px 18px}
+.info td{border:0;padding:2px 10px 2px 0;font-size:14px}
+.info td:first-child{color:var(--abu);white-space:nowrap}
+
+/* Kepala bagian (seperti "Bagian 3 dari 11") */
+.tab{display:inline-block;background:var(--tema);color:#fff;font-size:14px;padding:6px 16px;border-radius:8px 8px 0 0;margin:12px 0 -12px}
+.kepala{border-top:0;border-radius:0 8px 8px 8px;margin-top:12px}
+.judulkecil{font-size:13px;color:var(--abu);margin:10px 2px 0}
+
+/* Isian teks */
+.isian{width:100%;max-width:420px;border:0;border-bottom:1px solid var(--garis);padding:6px 0;font-size:15px;background:transparent;border-radius:0}
+.isian:focus{outline:0;border-bottom:2px solid var(--tema)}
+textarea.isian{max-width:none;min-height:70px;resize:vertical}
+
+/* Pilihan ganda */
+.opsi{display:flex;align-items:center;gap:12px;padding:6px 0;cursor:pointer}
+.opsi input{width:20px;height:20px;margin:0;accent-color:var(--tema);flex:none}
+
+/* Urutan */
+.urut{list-style:none;margin:0;padding:0}
+.urut li{display:flex;align-items:center;gap:12px;border:1px solid var(--garis);border-radius:6px;padding:8px 10px;margin:6px 0;background:#fff}
+.urut .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--tema2);color:var(--tema);font-weight:700;display:flex;align-items:center;justify-content:center}
+.urut .nm{flex:1}
+.urut .nm small{display:block;color:var(--abu);font-size:13px}
+.urut .gsr{flex:none;display:flex;gap:4px}
+.urut button{width:40px;height:40px;border:1px solid var(--garis);background:#fff;border-radius:6px;cursor:pointer;font-size:14px}
+.urut button:disabled{opacity:.3;cursor:default}
+.label-urut{font-size:12px;color:var(--abu);margin-left:4px}
+
+/* Skala linear 1–9 */
+.skala{display:flex;align-items:flex-end;gap:6px;margin-top:4px}
+.skala .ujung{flex:none;width:86px;font-size:13px;color:var(--abu);padding-bottom:6px;line-height:1.3}
+.skala .ujung.kn{text-align:right}
+.skala .titik{flex:1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+.skala label{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-size:14px;padding:2px 0}
+.skala input{width:20px;height:20px;margin:0;accent-color:var(--tema)}
+.arti{font-size:13px;color:var(--abu);min-height:20px;margin-top:8px}
+@media(max-width:560px){
+ .card{padding:18px 16px}.pita{margin:-19px -17px 16px}
+ h1{font-size:21px}h2{font-size:18px}
+ .skala{flex-wrap:wrap}.skala .titik{order:1;flex-basis:100%}
+ .skala .ujung{order:2;width:calc(50% - 3px);padding:4px 0 0}
+ .skala input{width:22px;height:22px}
+}
+.terkunci{opacity:.5;pointer-events:none}
+
+/* Hasil pemeriksaan konsistensi */
+.cr{border-radius:8px;padding:14px 16px;margin-top:4px}
+.cr.ok{background:var(--hijaubg);border-left:4px solid var(--hijau)}
+.cr.buruk{background:var(--merahbg);border-left:4px solid var(--merah)}
+.cr.tunggu{background:var(--tema2);color:var(--abu)}
+.cr b.t{display:block;margin-bottom:4px}
+.cr.ok b.t{color:var(--hijau)}.cr.buruk b.t{color:var(--merah)}
+.saran{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.saran button{border:1px solid var(--tema);background:#fff;color:var(--tema);border-radius:16px;padding:6px 12px;font-size:13px;cursor:pointer;text-align:left}
+
+/* Rumus */
+.rumus{font-family:"Times New Roman",Times,serif;font-size:19px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:#f8f9fa;border:1px solid var(--garis);border-radius:6px;padding:14px 16px;margin:10px 0;overflow-x:auto}
+.pecahan{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle}
+.pecahan span:first-child{border-bottom:1px solid var(--teks);padding:0 6px 2px}
+.pecahan span:last-child{padding:2px 6px 0}
+.rumus sub{font-size:.65em}.rumus sup{font-size:.65em}
+
+/* Tombol navigasi */
+.nav{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{border:0;border-radius:4px;padding:9px 24px;font-weight:500;cursor:pointer;min-height:40px}
+.btn.utama{background:var(--tema);color:#fff}
+.btn.utama:disabled{opacity:.6;cursor:wait}
+.btn.biasa{background:#fff;color:var(--tema);border:1px solid var(--garis)}
+.kemajuan{flex:1;display:flex;align-items:center;gap:10px;justify-content:flex-end;font-size:13px;color:var(--abu)}
+.kemajuan .bar{width:140px;height:8px;background:#fff;border:1px solid var(--garis);border-radius:4px;overflow:hidden}
+.kemajuan .bar i{display:block;height:100%;background:var(--tema)}
+.kosongkan{background:none;border:0;color:var(--tema);cursor:pointer;font-weight:500;padding:8px 0;float:right}
+.halaman{display:none}.halaman.aktif{display:block}
+.status{font-size:13px;font-weight:500}
+.status.ok{color:var(--hijau)}.status.buruk{color:var(--merah)}
+.kotak{border-radius:8px;padding:14px 16px;margin:10px 0}
+.kotak.ok{background:var(--hijaubg)}.kotak.buruk{background:var(--merahbg)}.kotak.info{background:var(--tema2)}
+.out{width:100%;min-height:180px;font:12px/1.5 Consolas,Menlo,monospace;border:1px solid var(--garis);border-radius:6px;padding:8px}
+.dialog{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.dialog.buka{display:flex}
+.dialog .card{max-width:420px;margin:0}
+.kaki{text-align:center;font-size:12px;color:var(--abu);margin-top:22px}
+/* Gambar sampul laut */
+.sampul{display:block;width:100%;height:170px;border-radius:8px;margin:12px 0 0;border:1px solid var(--garis);background:#cfe7ef}
+.baling{transform-origin:0 0;animation:putar 9s linear infinite}
+.baling.l2{animation-duration:11s}.baling.l3{animation-duration:13s}
+@keyframes putar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.baling{animation:none}}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60' viewBox='0 0 240 60'%3E%3Cpath d='M0 30 Q30 18 60 30 T120 30 T180 30 T240 30' fill='none' stroke='%23d3e6ec' stroke-width='2'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:left bottom;background-attachment:fixed}
+@media(max-width:560px){.sampul{height:120px}}
+@media(max-width:560px){.kemajuan{flex:1 1 100%;justify-content:flex-start;order:3}.kemajuan span{white-space:nowrap}.kemajuan .bar{width:110px}}
+</style>
+</head>
+<body>
+<div class="form">
+<svg class="sampul" viewBox="0 0 770 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi laut dengan turbin angin lepas pantai dan panel surya terapung">
+ <defs>
+  <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ec"/><stop offset="1" stop-color="#e8f4f7"/></linearGradient>
+  <linearGradient id="laut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f86a3"/><stop offset="1" stop-color="#0b5d7a"/></linearGradient>
+  <g id="turbin"><rect x="-1.6" y="0" width="3.2" height="62" fill="#f4f8f9"/><rect x="-4" y="60" width="8" height="5" fill="#ffd54a"/></g>
+  <g id="baling"><circle r="3.2" fill="#f4f8f9"/><path d="M0 0 L-2.2 -30 L1.8 -30 Z" fill="#f4f8f9"/><path d="M0 0 L-2.2 -30 L1.8 -30 Z" fill="#f4f8f9" transform="rotate(120)"/><path d="M0 0 L-2.2 -30 L1.8 -30 Z" fill="#f4f8f9" transform="rotate(240)"/></g>
+ </defs>
+ <rect width="770" height="170" fill="url(#langit)"/>
+ <circle cx="660" cy="44" r="22" fill="#ffd54a" opacity=".9"/>
+ <path d="M28 52 q18 -10 36 0 q14 -8 26 2 h-62z M470 30 q14 -8 28 0 q12 -6 22 2 h-50z" fill="#ffffff" opacity=".85"/>
+ <rect y="108" width="770" height="62" fill="url(#laut)"/>
+ <path d="M0 108 H770" stroke="#8cc6d8" stroke-width="1.5"/>
+ <g transform="translate(150 36.5) scale(1.1)"><use href="#turbin"/><g class="baling"><use href="#baling"/></g></g>
+ <g transform="translate(255 46.25) scale(.95)"><use href="#turbin"/><g class="baling l2"><use href="#baling"/></g></g>
+ <g transform="translate(345 61.2) scale(.72)"><use href="#turbin"/><g class="baling l3"><use href="#baling"/></g></g>
+ <g transform="translate(420 72.25) scale(.55)"><use href="#turbin"/><g class="baling l2"><use href="#baling"/></g></g>
+ <g fill="#1f3f66" stroke="#a9d6e5" stroke-width=".8">
+  <path d="M470 126 l26 -6 l26 6 l-26 6z"/><path d="M526 126 l26 -6 l26 6 l-26 6z"/><path d="M582 126 l26 -6 l26 6 l-26 6z"/>
+  <path d="M498 140 l26 -6 l26 6 l-26 6z"/><path d="M554 140 l26 -6 l26 6 l-26 6z"/><path d="M610 140 l26 -6 l26 6 l-26 6z"/>
+ </g>
+ <g fill="none" stroke="#9fd0df" stroke-width="1.4" stroke-linecap="round" opacity=".8">
+  <path d="M20 132 q10 -5 20 0 t20 0"/><path d="M90 152 q10 -5 20 0 t20 0 t20 0"/><path d="M230 140 q10 -5 20 0 t20 0"/><path d="M360 156 q10 -5 20 0 t20 0 t20 0"/><path d="M680 134 q10 -5 20 0 t20 0"/><path d="M700 156 q10 -5 20 0 t20 0"/>
+ </g>
+</svg>
+
+<!-- ===================== HALAMAN 1: PENGANTAR ===================== -->
+<section class="halaman" data-h="pengantar">
+ <div class="card">
+  <div class="pita"></div>
+  <h1>Kuesioner Penilaian Pakar: Pemilihan Lokasi Pembangkit Hybrid Offshore Photovoltaic dan Wind Energy di Perairan Jawa Berbasis GIS-MCDM dengan Fuzzy–Weighted Linear Combination</h1>
+  <table class="info">
+   <tr><td>Peneliti</td><td>Adnan Azizi (NIM 2305967)</td></tr>
+   <tr><td>Program studi</td><td>S1 Teknik Elektro, Universitas Pendidikan Indonesia</td></tr>
+   <tr><td>Pembimbing</td><td>Prof. Dr. Ade Gafar Abdullah, S.Pd., M.Si.</td></tr>
+   <tr id="barisKontak" hidden><td>Kontak</td><td id="isiKontak"></td></tr>
+  </table>
+  <p class="kecil" style="margin-top:12px"><span class="wajib">*</span> Menunjukkan pertanyaan yang wajib diisi</p>
+ </div>
+ <div class="card">
+  <h2>Pengantar</h2>
+  <p>Bapak/Ibu yang kami hormati,</p>
+  <p>Penelitian ini bertujuan menentukan lokasi di perairan Jawa yang paling sesuai untuk pembangkit listrik gabungan <b>panel surya terapung</b> dan <b>turbin angin lepas pantai</b>. Wilayah laut yang tidak boleh atau tidak mungkin dibangun sudah dikeluarkan lebih dahulu, misalnya kawasan konservasi, alur pelayaran resmi, kabel dan pipa bawah laut, laut dengan kedalaman lebih dari 200 m, dan perairan dalam jarak 4 mil laut dari daratan. Wilayah yang tersisa kemudian dinilai dengan 12 kriteria.</p>
+  <p>Kuesioner ini meminta pendapat Bapak/Ibu mengenai <b>seberapa penting</b> setiap kriteria. Jawaban akan diolah dengan Best-Worst Method (BWM) untuk mendapatkan bobot kriteria. Tidak ada jawaban yang benar atau salah. Jawaban hanya digunakan untuk penelitian ini, dan nama Bapak/Ibu tidak dicantumkan bersama nilai jawaban.</p>
+  <div class="gulir"><table>
+   <tr><th>Bagian</th><th>Isi</th><th>Jumlah isian</th><th>Perkiraan waktu</th></tr>
+   <tr><td>1</td><td>Tingkat kepentingan 12 kriteria lokasi (5 blok)</td><td>17 angka</td><td>15 menit</td></tr>
+   <tr><td>2</td><td>Tingkat kepentingan 7 kriteria untuk memeringkat zona</td><td>11 angka</td><td>8 menit</td></tr>
+   <tr><td>3</td><td>Tanggapan atas nilai batas yang dipakai peneliti</td><td>8 butir</td><td>7 menit</td></tr>
+  </table></div>
+  <p class="ket" style="margin-top:12px">Isian tersimpan sementara di peramban perangkat ini. Bila halaman tertutup, Bapak/Ibu dapat melanjutkan pengisian dari perangkat dan peramban yang sama.</p>
+ </div>
+</section>
+
+<!-- ===================== HALAMAN 2: IDENTITAS ===================== -->
+<section class="halaman" data-h="identitas">
+ <div class="tab" data-tab></div>
+ <div class="card kepala"><h2>Identitas pakar</h2><p class="ket" style="margin:0">Data ini dipakai untuk menggambarkan latar belakang pakar dan untuk menghubungi Bapak/Ibu bila ada jawaban yang perlu ditinjau ulang. Nama tidak dicantumkan bersama nilai jawaban.</p></div>
+ <div id="kartuIdentitas"></div>
+</section>
+
+<!-- ===================== HALAMAN 3: PETUNJUK ===================== -->
+<section class="halaman" data-h="petunjuk">
+ <div class="tab" data-tab></div>
+ <div class="card kepala"><h2>Petunjuk pengisian</h2><p class="ket" style="margin:0">Mohon dibaca sebelum mulai menjawab.</p></div>
+ <div class="card">
+  <p class="q">Cara mengisi setiap blok</p>
+  <p><b>Langkah 1. Urutkan.</b> Susun kriteria dari yang paling penting (paling atas) sampai yang paling tidak penting (paling bawah) dengan tombol ▲ ▼, lalu tekan <i>Urutan sudah sesuai</i>.</p>
+  <p><b>Langkah 2. Bandingkan.</b> Setelah urutan dikonfirmasi, muncul beberapa pertanyaan "Seberapa lebih penting A dibanding B?". Pilih satu angka dari 1 sampai 9.</p>
+  <p style="margin:0">Bila dua kriteria dirasa sama penting, tetap letakkan berurutan, lalu pilih angka <b>1</b> pada pertanyaan yang membandingkan keduanya.</p>
+ </div>
+ <div class="card">
+  <p class="q">Arti angka 1 sampai 9</p>
+  <div class="gulir"><table id="tabelSkala"></table></div>
+ </div>
+ <div class="card">
+  <p class="q">Contoh</p>
+  <p>Pada blok sumber daya, seorang pakar menilai kecepatan angin paling penting, disusul radiasi matahari, lalu komplementaritas. Ia kemudian mengisi:</p>
+  <p style="margin:0 0 10px 16px">kecepatan angin dibanding radiasi matahari = <b>2</b><br>kecepatan angin dibanding komplementaritas = <b>4</b><br>radiasi matahari dibanding komplementaritas = <b>2</b></p>
+  <p style="margin:0">Jawaban ini konsisten. Angin 2 kali lebih penting dari radiasi, radiasi 2 kali lebih penting dari komplementaritas, sehingga angin sekitar 2 × 2 = 4 kali lebih penting dari komplementaritas.</p>
+ </div>
+ <div class="card">
+  <p class="q">Pemeriksaan konsistensi jawaban</p>
+  <p>Setelah semua angka pada satu blok terisi, form menghitung <b>rasio konsistensi input-based (CR<sup>I</sup>)</b> menurut Liang, Brunelli, dan Rezaei (2020):</p>
+  <div class="rumus"><span>CR<sup>I</sup>&nbsp;=&nbsp;maks<sub>j</sub></span><span class="pecahan"><span>| a<sub>Bj</sub> × a<sub>jW</sub> − a<sub>BW</sub> |</span><span>a<sub>BW</sub><sup>2</sup> − a<sub>BW</sub></span></span></div>
+  <table style="margin-bottom:10px">
+   <tr><td style="width:70px"><i>a</i><sub>Bj</sub></td><td>angka kriteria nomor 1 (paling penting) dibanding kriteria <i>j</i></td></tr>
+   <tr><td><i>a</i><sub>jW</sub></td><td>angka kriteria <i>j</i> dibanding kriteria nomor terakhir (paling tidak penting)</td></tr>
+   <tr><td><i>a</i><sub>BW</sub></td><td>angka kriteria nomor 1 dibanding kriteria nomor terakhir</td></tr>
+  </table>
+  <p>Bila jawaban konsisten sempurna, a<sub>Bj</sub> × a<sub>jW</sub> sama dengan a<sub>BW</sub> dan CR<sup>I</sup> = 0. Jawaban dianggap <b>konsisten</b> bila CR<sup>I</sup> tidak melebihi batas. Batasnya bergantung pada jumlah kriteria dan nilai a<sub>BW</sub>. Bila a<sub>BW</sub> = 2, jawaban harus konsisten penuh (batas 0). Bila a<sub>BW</sub> = 1, CR<sup>I</sup> = 0.</p>
+  <p>Bila melebihi batas, form menampilkan keterangan berwarna merah beserta saran angka. Bapak/Ibu dianjurkan meninjau kembali jawaban tersebut. Bila memang demikian penilaian Bapak/Ibu, jawaban tetap dapat dikirim.</p>
+  <details><summary>Lihat tabel batas CR<sup>I</sup></summary><div class="gulir"><table id="tabelAmbang"></table></div><p class="kecil" style="margin-top:6px">Sumber: Liang, F., Brunelli, M., &amp; Rezaei, J. (2020). Consistency issues in the best worst method: Measurements and thresholds. <i>Omega</i>, 96, 102175.</p></details>
+ </div>
+ <div class="card">
+  <details><summary>Penjelasan 12 kriteria</summary><div class="gulir"><table id="tabelKriteria"></table></div></details>
+ </div>
+</section>
+
+<!-- ===================== HALAMAN 4–9: BLOK BWM (diisi skrip) ===================== -->
+<div id="wadahBlok"></div>
+
+<!-- ===================== HALAMAN 10: BAGIAN 3 ===================== -->
+<section class="halaman" data-h="bagian3">
+ <div class="tab" data-tab></div>
+ <div class="card kepala"><h2>Bagian 3. Tanggapan atas nilai batas</h2><p class="ket" style="margin:0">Nilai berikut ditetapkan peneliti, sebagian berdasarkan jurnal. Mohon pilih tanggapan Bapak/Ibu. Bila tidak setuju, tuliskan nilai yang Bapak/Ibu usulkan.</p></div>
+ <div id="kartuP3"></div>
+ <div class="card">
+  <p class="q">Komentar umum</p>
+  <p class="ket" style="margin:-6px 0 8px">Misalnya kriteria yang menurut Bapak/Ibu kurang, berlebih, atau perlu diperhatikan (tidak wajib).</p>
+  <textarea class="isian" id="komentar" placeholder="Jawaban Anda"></textarea>
+ </div>
+</section>
+
+<!-- ===================== HALAMAN 11: PERIKSA DAN KIRIM ===================== -->
+<section class="halaman" data-h="kirim">
+ <div class="tab" data-tab></div>
+ <div class="card kepala"><h2>Periksa dan kirim</h2><p class="ket" style="margin:0">Berikut ringkasan jawaban Bapak/Ibu. Gunakan tombol <i>Kembali</i> bila ingin mengubah jawaban.</p></div>
+ <div class="card"><div class="gulir"><table id="ringkasan"></table></div><div id="peringatanKirim"></div></div>
+ <div class="card" id="kartuSetuju">
+  <p class="q">Persetujuan <span class="wajib">*</span></p>
+  <label class="opsi"><input type="checkbox" id="setuju"> Saya bersedia jawaban ini digunakan untuk penelitian tersebut.</label>
+  <div class="pesan-err">Mohon centang persetujuan sebelum mengirim.</div>
+ </div>
+ <div id="hasilKirim" aria-live="polite"></div>
+ <div class="card" id="cadangan" hidden>
+  <p class="q">Cadangan bila pengiriman gagal</p>
+  <p class="ket" style="margin-top:-6px">Salin jawaban, lalu kirimkan kepada peneliti melalui WhatsApp atau email.</p>
+  <div class="nav" style="margin-top:8px"><button class="btn biasa" type="button" id="tombolSalin">Salin jawaban</button><a class="btn biasa" id="tombolWA" href="#" target="_blank" rel="noopener" hidden style="text-decoration:none;display:inline-flex;align-items:center">Kirim lewat WhatsApp</a></div>
+  <p class="kecil" id="pesanSalin" style="margin-top:8px"></p>
+  <textarea class="out" id="teksJawaban" readonly hidden></textarea>
+ </div>
+</section>
+
+<!-- ===================== HALAMAN SELESAI ===================== -->
+<section class="halaman" data-h="selesai">
+ <div class="card"><div class="pita"></div>
+  <h1>Terima kasih</h1>
+  <p>Jawaban Bapak/Ibu sudah diterima.</p>
+  <p id="buktiKirim" class="ket"></p>
+  <p class="ket">Bila peneliti perlu mengonfirmasi jawaban pada blok tertentu, peneliti akan menghubungi Bapak/Ibu.</p>
+  <button class="btn biasa" type="button" id="tombolUbah" style="margin-top:8px">Ubah jawaban</button>
+ </div>
+</section>
+
+<!-- Tombol navigasi -->
+<div class="nav" id="navigasi">
+ <button class="btn biasa" type="button" id="tombolKembali">Kembali</button>
+ <button class="btn utama" type="button" id="tombolLanjut">Berikutnya</button>
+ <div class="kemajuan"><div class="bar"><i id="barKemajuan"></i></div><span id="teksKemajuan"></span></div>
+</div>
+<button class="kosongkan" type="button" id="tombolKosongkan">Kosongkan formulir</button>
+<div style="clear:both"></div>
+<p class="kaki">Kuesioner penelitian skripsi · Adnan Azizi · Teknik Elektro UPI</p>
+</div>
+
+<!-- Dialog konfirmasi -->
+<div class="dialog" id="dialog" role="dialog" aria-modal="true">
+ <div class="card"><p id="dialogTeks" style="margin-bottom:16px"></p>
+  <div class="nav" style="margin:0;justify-content:flex-end"><button class="btn biasa" type="button" id="dialogTidak">Batal</button><button class="btn utama" type="button" id="dialogYa">Ya</button></div>
+ </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ======================= PENGATURAN PENELITI ======================= */
+var KONTAK = { wa: '', email: '' };   // contoh wa: '6281234567890' (tanpa + dan tanpa 0 di depan)
+var WAJIB_LOLOS = false;              // true = blok yang belum konsisten tidak bisa dikirim (samakan dengan Code.gs)
+var VERSI_FORM = 'gform-3';
+/* Alamat Apps Script untuk halaman yang dipasang di luar Google (GitHub Pages).
+   Isi dengan URL aplikasi web yang berakhiran /exec. Bila halaman dibuka langsung dari Apps Script, biarkan kosong. */
+var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzXmW_Cj4QXYP1-Gtu8HsK_QpCsKLg6tOE8TWeY_kxe_cW7mYNun6ukm6R6cu94WC9bAQ/exec';
+var KUNCI_SIMPAN = 'bwm-pakar-adnan-gform-1';
+
+/* ======================= ISI KUESIONER ======================= */
+var SKALA = [[1,'Sama penting'],[2,'Antara sama penting dan sedikit lebih penting'],[3,'Sedikit lebih penting'],[4,'Antara sedikit dan cukup lebih penting'],[5,'Cukup lebih penting'],[6,'Antara cukup dan sangat lebih penting'],[7,'Sangat lebih penting'],[8,'Antara sangat dan mutlak lebih penting'],[9,'Mutlak lebih penting']];
+var IDENTITAS = [['nama','Nama lengkap','text'],['instansi','Instansi','text'],['jabatan','Jabatan','text'],['bidang','Bidang keahlian','text'],['pengalaman','Lama pengalaman di bidang terkait (tahun)','number'],['tanggal','Tanggal pengisian','date']];
+var KRITERIA = [
+ ['Sumber daya','Kecepatan angin','Rata-rata kecepatan angin pada ketinggian 100 m; menentukan produksi listrik turbin','makin kencang'],
+ ['Sumber daya','Radiasi matahari','Total radiasi matahari per tahun; menentukan produksi listrik panel surya','makin tinggi'],
+ ['Sumber daya','Komplementaritas angin–surya','Seberapa sering angin kuat saat matahari lemah dan sebaliknya; membuat pasokan listrik lebih stabil','makin saling melengkapi'],
+ ['Teknis dan bencana','Kedalaman laut','Menentukan jenis dan biaya fondasi turbin (tetap ≤60 m, terapung >60 m)','sekitar 10–50 m'],
+ ['Teknis dan bencana','Gelombang ekstrem','Tinggi gelombang besar yang jarang terjadi; beban pada struktur dan panel terapung','makin rendah'],
+ ['Teknis dan bencana','Bahaya gempa','Percepatan guncangan tanah akibat gempa','makin kecil'],
+ ['Infrastruktur dan ruang laut','Lalu lintas kapal','Kepadatan kapal yang melintas; risiko tabrakan dan konflik pelayaran','makin sepi'],
+ ['Infrastruktur dan ruang laut','Jarak ke gardu induk','Jarak ke gardu induk terdekat; biaya kabel dan rugi-rugi listrik','makin dekat'],
+ ['Infrastruktur dan ruang laut','Jarak ke pelabuhan','Jarak ke pelabuhan besar; logistik pembangunan dan pemeliharaan','makin dekat'],
+ ['Regulasi dan pemanfaatan ruang','Kawasan militer','Wilayah pertahanan, bekas daerah ranjau, area latihan militer','di luar kawasan'],
+ ['Regulasi dan pemanfaatan ruang','Jalur penangkapan ikan','Jalur nelayan (Jalur I–III); potensi konflik dengan nelayan kecil','makin jauh dari jalur nelayan kecil'],
+ ['Regulasi dan pemanfaatan ruang','Wilayah kerja migas','Wilayah kontrak eksplorasi atau produksi migas; perlu koordinasi ruang','di luar wilayah kerja']];
+/* Nama kriteria di "items" HARUS sama persis dengan BLOK_DEF di Code.gs */
+var BLOK = [
+ {id:'b10',bagian:1,kode:'Blok 1.0',judul:'Perbandingan antarkelompok kriteria',
+  tanya:'Dalam memilih lokasi pembangkit hybrid surya terapung dan angin lepas pantai di perairan Jawa, seberapa penting keempat kelompok kriteria berikut?',
+  items:[['Sumber daya','Kecepatan angin, radiasi matahari, komplementaritas'],['Teknis & bencana','Kedalaman laut, gelombang ekstrem, gempa'],['Infrastruktur & ruang laut','Lalu lintas kapal, jarak gardu induk, jarak pelabuhan'],['Regulasi & pemanfaatan ruang','Kawasan militer, jalur penangkapan ikan, wilayah kerja migas']]},
+ {id:'b1a',bagian:1,kode:'Blok 1.A',judul:'Kelompok sumber daya',tanya:'Di dalam kelompok sumber daya, seberapa penting ketiga kriteria berikut?',
+  items:[['Kecepatan angin','Rata-rata kecepatan angin pada ketinggian 100 m'],['Radiasi matahari','Total radiasi matahari per tahun'],['Komplementaritas angin–surya','Angin kuat saat matahari lemah, dan sebaliknya']]},
+ {id:'b1b',bagian:1,kode:'Blok 1.B',judul:'Kelompok teknis dan bencana',tanya:'Di dalam kelompok teknis dan bencana, seberapa penting ketiga kriteria berikut?',
+  items:[['Kedalaman laut','Menentukan jenis dan biaya fondasi turbin'],['Gelombang ekstrem','Beban pada struktur dan panel terapung'],['Bahaya gempa','Guncangan tanah akibat gempa']]},
+ {id:'b1c',bagian:1,kode:'Blok 1.C',judul:'Kelompok infrastruktur dan ruang laut',tanya:'Di dalam kelompok infrastruktur dan ruang laut, seberapa penting ketiga kriteria berikut?',
+  items:[['Lalu lintas kapal','Risiko tabrakan dan konflik pelayaran'],['Jarak ke gardu induk','Biaya kabel dan rugi-rugi listrik'],['Jarak ke pelabuhan','Logistik pembangunan dan pemeliharaan']]},
+ {id:'b1d',bagian:1,kode:'Blok 1.D',judul:'Kelompok regulasi dan pemanfaatan ruang',tanya:'Di dalam kelompok regulasi dan pemanfaatan ruang, seberapa penting ketiga kriteria berikut?',
+  items:[['Kawasan militer','Wilayah pertahanan, bekas ranjau, area latihan'],['Jalur penangkapan ikan','Potensi konflik dengan nelayan kecil'],['Wilayah kerja migas','Perlu koordinasi dengan kegiatan migas']]},
+ {id:'b2',bagian:2,kode:'Blok 2',judul:'Kriteria untuk memeringkat zona kandidat',
+  tanya:'Dari peta akan diperoleh beberapa zona kandidat yang semuanya layak. Untuk menentukan zona yang paling direkomendasikan, seberapa penting ketujuh kriteria berikut? Nilai setiap zona adalah nilai tengah di dalam zona.',
+  items:[['Kecepatan angin','m/s, makin kencang makin baik'],['Radiasi matahari','kWh/m² per tahun, makin tinggi makin baik'],['Komplementaritas angin–surya','makin saling melengkapi makin baik'],['Kedalaman laut','m, makin dangkal makin baik (fondasi lebih murah)'],['Jarak ke gardu induk','km, makin dekat makin baik'],['Luas zona','km², makin luas makin baik (ruang untuk turbin dan panel)'],['Konsistensi zona','%, makin tinggi makin baik: zona tetap unggul walau cara pembobotan diganti']]}];
+var P3 = [
+ ['Skor kawasan militer (0 = sangat tidak sesuai, 1 = tanpa hambatan)','Wilayah pertahanan 0,4; bekas ranjau 0,5; area latihan 0,6; di luar kawasan 1'],
+ ['Skor jalur penangkapan ikan','Jalur IA 0,1; Jalur IB 0,2; Jalur II 0,5; Jalur III 1'],
+ ['Skor wilayah kerja migas','Wilayah produksi 0,5; wilayah eksplorasi 0,8; di luar wilayah kerja 1'],
+ ['Batas penilaian kecepatan angin','Tidak sesuai ≤4 m/s; sangat sesuai ≥6 m/s'],
+ ['Batas jarak ke gardu induk','Sangat sesuai ≤25 km; tidak sesuai ≥100 km'],
+ ['Batas jarak ke pelabuhan','Sangat sesuai ≤10 km; tidak sesuai ≥300 km'],
+ ['Batas jenis fondasi turbin','Fondasi tetap ≤60 m; fondasi terapung >60–200 m'],
+ ['Jarak aman dari alur pelayaran resmi','1 km (laut di dalam jarak ini tidak dipakai)']];
+var TANGGAPAN = ['Setuju','Tidak setuju','Tidak tahu'];
+
+/* Batas CRᴵ Liang dkk. (2020): baris = jumlah kriteria n, kolom = a_BW (3..9) */
+var AMBANG = {3:{3:.1667,4:.1121,5:.1354,6:.1330,7:.1294,8:.1309,9:.1359},
+              4:{3:.1667,4:.1529,5:.1994,6:.1990,7:.2457,8:.2521,9:.2681},
+              7:{3:.1667,4:.2527,5:.2716,6:.3144,7:.3144,8:.3408,9:.3517}};
+
+/* Urutan halaman */
+var HALAMAN = ['pengantar','identitas','petunjuk'].concat(BLOK.map(function(b){return b.id}), ['bagian3','kirim']);
+
+/* ======================= ALAT BANTU ======================= */
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function koma(x){return x.toFixed(4).replace('.',',')}
+function bulat4(x){return Math.round(x*10000)/10000}
+/* Pasangan pertanyaan versi A: (1,k) untuk k=2..n, lalu (k,n) untuk k=2..n-1  ->  2n-3 pertanyaan */
+function pasangan(n){var p=[],k;for(k=2;k<=n;k++)p.push([1,k]);for(k=2;k<n;k++)p.push([k,n]);return p}
+
+/* ======================= DATA ISIAN ======================= */
+var S;
+function kosong(){var blk={};BLOK.forEach(function(b){blk[b.id]={o:b.items.map(function(_,i){return i}),ok:false,a:{}}});
+ return {hal:0,id:{},blk:blk,p3:P3.map(function(){return {t:'',u:''}}),kom:'',setuju:false,sid:'',terkirim:null}}
+function muat(){S=kosong();var d=null;try{d=JSON.parse(localStorage.getItem(KUNCI_SIMPAN)||'null')}catch(e){}
+ if(!d||!d.blk)return;
+ for(var k in (d.id||{}))S.id[k]=d.id[k];
+ BLOK.forEach(function(b){var x=d.blk[b.id];if(x&&Array.isArray(x.o)&&x.o.length===b.items.length)S.blk[b.id]=x});
+ if(Array.isArray(d.p3)&&d.p3.length===P3.length)S.p3=d.p3;
+ S.kom=d.kom||'';S.setuju=!!d.setuju;S.sid=d.sid||'';S.terkirim=d.terkirim||null;
+ S.hal=(typeof d.hal==='number'&&d.hal>=0&&d.hal<HALAMAN.length)?d.hal:0}
+function simpan(){try{localStorage.setItem(KUNCI_SIMPAN,JSON.stringify(S))}catch(e){}}
+
+/* ======================= KONSISTENSI (CRᴵ) ======================= */
+function ambang(n,aBW){if(aBW===1)return null;if(aBW===2)return 0;return AMBANG[n][aBW]}
+function hitungCR(n,a){
+ var aBW=a['1-'+n],cr=0,terburuk=null,k;
+ if(aBW!==1){for(k=2;k<n;k++){var x=a['1-'+k],y=a[k+'-'+n],d=Math.abs(x*y-aBW)/(aBW*aBW-aBW);
+   if(terburuk===null||d>terburuk.d)terburuk={k:k,x:x,y:y,d:d}}cr=terburuk?terburuk.d:0}
+ var c=bulat4(cr),amb=ambang(n,aBW);
+ return {cr:c,amb:amb,lolos:(amb===null||c<=amb),aBW:aBW,terburuk:terburuk}}
+function lengkap(b){var st=S.blk[b.id];return st.ok&&Object.keys(st.a).length===2*b.items.length-3}
+function cekBlok(b){if(!lengkap(b))return null;return hitungCR(b.items.length,S.blk[b.id].a)}
+/* Cari perubahan SATU angka yang membuat blok konsisten */
+function saranAngka(b){
+ var st=S.blk[b.id],n=b.items.length,hasil=[];
+ pasangan(n).forEach(function(p){var kunci=p[0]+'-'+p[1],asli=st.a[kunci];
+  for(var v=1;v<=9;v++){if(v===asli)continue;
+   var a={};for(var q in st.a)a[q]=st.a[q];a[kunci]=v;
+   if(kunci==='1-'+n&&v===1&&Object.keys(a).some(function(z){return a[z]!==1}))continue; // a_BW=1 tidak masuk akal bila angka lain bukan 1
+   if(hitungCR(n,a).lolos){var cal={kunci:kunci,i:p[0],j:p[1],dari:asli,ke:v,selisih:Math.abs(v-asli)};
+    var lama=hasil.filter(function(h){return h.kunci===kunci})[0];
+    if(!lama)hasil.push(cal);else if(cal.selisih<lama.selisih)hasil[hasil.indexOf(lama)]=cal}}});
+ hasil.sort(function(x,y){return x.selisih-y.selisih});
+ return hasil.slice(0,4)}
+
+/* ======================= TAMPILAN STATIS ======================= */
+$('tabelSkala').innerHTML='<tr><th style="width:60px">Angka</th><th>Arti</th></tr>'+SKALA.map(function(s){return '<tr><td>'+s[0]+'</td><td>'+s[1]+'</td></tr>'}).join('');
+$('tabelAmbang').innerHTML='<tr><th>Jumlah kriteria</th>'+[3,4,5,6,7,8,9].map(function(v){return '<th>a<sub>BW</sub> = '+v+'</th>'}).join('')+'</tr>'+
+ [3,4,7].map(function(n){return '<tr><td>'+n+(n===4?' (Blok 1.0)':n===3?' (Blok 1.A–1.D)':' (Blok 2)')+'</td>'+[3,4,5,6,7,8,9].map(function(v){return '<td>'+koma(AMBANG[n][v])+'</td>'}).join('')+'</tr>'}).join('');
+$('tabelKriteria').innerHTML='<tr><th>Kelompok</th><th>Kriteria</th><th>Penjelasan</th><th>Lebih baik bila</th></tr>'+KRITERIA.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>'}).join('');
+if(KONTAK.wa||KONTAK.email){$('barisKontak').hidden=false;$('isiKontak').textContent=[KONTAK.wa?'WhatsApp +'+KONTAK.wa:'',KONTAK.email].filter(Boolean).join(' · ')}
+
+function hariIni(){var d=new Date(),p=function(x){return (x<10?'0':'')+x};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+$('kartuIdentitas').innerHTML=IDENTITAS.map(function(f){var atr=f[2]==='date'?' type="date" max="'+hariIni()+'" style="max-width:220px"':f[2]==='number'?' type="number" min="0" max="70" step="1" inputmode="numeric" placeholder="Contoh: 10" style="max-width:220px"':' type="text" placeholder="Jawaban Anda"';
+ return '<div class="card" id="kartu-id-'+f[0]+'"><p class="q">'+f[1]+' <span class="wajib">*</span></p>'+
+ '<input class="isian"'+atr+' id="id-'+f[0]+'" data-id="'+f[0]+'"'+(f[0]==='nama'?' autocomplete="name"':'')+'>'+
+ '<div class="pesan-err">'+(f[2]==='date'?'Mohon pilih tanggal.':f[2]==='number'?'Mohon isi angka tahun (0–70).':'Pertanyaan ini wajib diisi.')+'</div></div>'}).join('');
+function idValid(k){var v=String(S.id[k]||'').trim();if(!v)return false;
+ if(k==='pengalaman'){var n=Number(v);return v!==''&&isFinite(n)&&n>=0&&n<=70}
+ if(k==='tanggal')return /^\d{4}-\d{2}-\d{2}$/.test(v);return true}
+function tglIndo(v){var b=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?(+m[3])+' '+b[+m[2]-1]+' '+m[1]:(v||'-')}
+
+$('kartuP3').innerHTML=P3.map(function(p,i){return '<div class="card" id="kartu-p3-'+i+'"><p class="q">'+(i+1)+'. '+esc(p[0])+' <span class="wajib">*</span></p>'+
+ '<p class="ket" style="margin:-6px 0 10px">Nilai yang dipakai: '+esc(p[1])+'</p>'+
+ TANGGAPAN.map(function(t){return '<label class="opsi"><input type="radio" name="p3-'+i+'" value="'+t+'" data-p3="'+i+'"> '+t+'</label>'}).join('')+
+ '<input class="isian" type="text" id="p3u-'+i+'" data-p3u="'+i+'" placeholder="Usulan nilai atau catatan (wajib bila tidak setuju)" style="margin-top:8px">'+
+ '<div class="pesan-err" id="p3e-'+i+'">Pertanyaan ini wajib diisi.</div></div>'}).join('');
+function p3Kurang(x){return !x.t||(x.t==='Tidak setuju'&&!String(x.u||'').trim())}
+
+/* Halaman blok */
+$('wadahBlok').innerHTML=BLOK.map(function(b){
+ return '<section class="halaman" data-h="'+b.id+'"><div class="tab" data-tab></div>'+
+  '<div class="card kepala"><h2>Bagian '+b.bagian+'. '+b.kode+': '+esc(b.judul)+'</h2><p class="ket" style="margin:0">'+esc(b.tanya)+'</p></div>'+
+  '<div class="card" id="kartu-urut-'+b.id+'"></div><div id="tanya-'+b.id+'"></div>'+
+  '<div class="card" id="kartu-cr-'+b.id+'"></div></section>'}).join('');
+
+/* ======================= TAMPILAN BLOK ======================= */
+function artiAngka(v){return 'Pilihan: '+v+' ('+SKALA[v-1][1].toLowerCase()+')'}
+function namaUrut(b,r){return b.items[S.blk[b.id].o[r-1]][0]}
+function gambarUrut(b){
+ var st=S.blk[b.id],n=b.items.length;
+ var daftar=st.o.map(function(ix,p){return '<li><span class="no">'+(p+1)+'</span><span class="nm">'+esc(b.items[ix][0])+
+  '<small>'+esc(b.items[ix][1])+(p===0?' · <b>paling penting</b>':p===n-1?' · <b>paling tidak penting</b>':'')+'</small></span>'+
+  '<span class="gsr"><button type="button" data-geser="-1" data-b="'+b.id+'" data-p="'+p+'"'+(p===0?' disabled':'')+' aria-label="Naikkan '+esc(b.items[ix][0])+'">▲</button>'+
+  '<button type="button" data-geser="1" data-b="'+b.id+'" data-p="'+p+'"'+(p===n-1?' disabled':'')+' aria-label="Turunkan '+esc(b.items[ix][0])+'">▼</button></span></li>'}).join('');
+ $('kartu-urut-'+b.id).innerHTML='<p class="q">Urutkan dari yang paling penting sampai yang paling tidak penting. <span class="wajib">*</span></p>'+
+  '<ol class="urut">'+daftar+'</ol>'+
+  (st.ok?'<p class="ket" style="margin-top:10px">Urutan sudah dikonfirmasi. Bila urutan diubah, angka pada pertanyaan di bawah akan dikosongkan.</p>'
+        :'<button class="btn utama" type="button" data-konfirmasi="'+b.id+'" style="margin-top:10px">Urutan sudah sesuai</button>')+
+  '<div class="pesan-err">Mohon konfirmasi urutan dengan menekan tombol "Urutan sudah sesuai".</div>'}
+function gambarTanya(b){
+ var st=S.blk[b.id],n=b.items.length;
+ $('tanya-'+b.id).innerHTML=pasangan(n).map(function(p){var kunci=p[0]+'-'+p[1],v=st.a[kunci],A=namaUrut(b,p[0]),B=namaUrut(b,p[1]);
+  return '<div class="card '+(st.ok?'':'terkunci')+'" id="kartu-'+b.id+'-'+kunci+'"><p class="q">Seberapa lebih penting <b>'+esc(A)+'</b> dibanding <b>'+esc(B)+'</b>? <span class="wajib">*</span></p>'+
+   '<div class="skala"><span class="ujung">Sama penting</span><div class="titik" role="radiogroup" aria-label="'+esc(A)+' dibanding '+esc(B)+'">'+
+   SKALA.map(function(s){return '<label><span>'+s[0]+'</span><input type="radio" name="'+b.id+'-'+kunci+'" value="'+s[0]+'" data-b="'+b.id+'" data-k="'+kunci+'"'+(v===s[0]?' checked':'')+(st.ok?'':' disabled')+'></label>'}).join('')+
+   '</div><span class="ujung kn">Mutlak lebih penting</span></div>'+
+   '<div class="arti">'+(v?esc(artiAngka(v)):(st.ok?'':'Aktif setelah urutan dikonfirmasi.'))+'</div>'+
+   '<div class="pesan-err">Pertanyaan ini wajib diisi.</div></div>'}).join('')}
+function gambarCR(b){
+ var st=S.blk[b.id],n=b.items.length,need=2*n-3,isi=Object.keys(st.a).length,el=$('kartu-cr-'+b.id),r=cekBlok(b);
+ if(!r){el.innerHTML='<div class="cr tunggu">Pemeriksaan konsistensi muncul setelah urutan dikonfirmasi dan semua pertanyaan pada blok ini terjawab ('+(st.ok?isi:0)+' dari '+need+').</div>';return}
+ var A=namaUrut(b,1),W=namaUrut(b,n);
+ if(r.amb===null){
+  var lain=Object.keys(st.a).some(function(z){return st.a[z]!==1});
+  el.innerHTML='<div class="cr ok"><b class="t">Jawaban konsisten</b>CR<sup>I</sup> = 0 karena '+esc(A)+' dan '+esc(W)+' dinilai sama penting.</div>'+
+   (lain?'<p class="ket" style="margin-top:10px">Catatan: bila kriteria paling penting dan paling tidak penting dinilai sama penting, kriteria di antaranya umumnya juga bernilai 1. Mohon periksa kembali angka selain 1 pada blok ini.</p>':'');return}
+ var angka='CR<sup>I</sup> = '+koma(r.cr)+', batas = '+koma(r.amb);
+ if(r.lolos){el.innerHTML='<div class="cr ok"><b class="t">Jawaban konsisten</b>'+angka+'</div>';return}
+ var t=r.terburuk,K=namaUrut(b,t.k),hasil=t.x*t.y,kal;
+ if(r.aBW===2) kal='Karena '+esc(A)+' dinilai hanya 2 kali lebih penting dari '+esc(W)+', dua angka lainnya harus 1 dan 2 (atau 2 dan 1). Saat ini '+esc(A)+' dibanding '+esc(K)+' = '+t.x+' dan '+esc(K)+' dibanding '+esc(W)+' = '+t.y+'.';
+ else if(hasil<=9) kal=esc(A)+' dinilai '+t.x+' kali lebih penting dari '+esc(K)+', dan '+esc(K)+' '+t.y+' kali lebih penting dari '+esc(W)+'. Artinya '+esc(A)+' seharusnya sekitar '+hasil+' kali lebih penting dari '+esc(W)+', tetapi diisi '+r.aBW+'.';
+ else kal=esc(A)+' dinilai '+t.x+' kali lebih penting dari '+esc(K)+', dan '+esc(K)+' '+t.y+' kali lebih penting dari '+esc(W)+'. Artinya '+esc(A)+' seharusnya jauh lebih penting dari '+esc(W)+' (melebihi angka 9), tetapi diisi '+r.aBW+'.';
+ var sar=saranAngka(b);
+ el.innerHTML='<div class="cr buruk"><b class="t">Jawaban belum konsisten</b><span class="kecil" style="color:inherit">'+angka+'</span><p style="margin:8px 0 6px">'+kal+'</p>'+
+  (sar.length?'<p style="margin:0">Pilihan perbaikan (cukup ubah satu angka):</p><div class="saran">'+sar.map(function(s){
+   return '<button type="button" data-saran="'+b.id+'|'+s.kunci+'|'+s.ke+'">'+esc(namaUrut(b,s.i))+' dibanding '+esc(namaUrut(b,s.j))+': '+s.dari+' menjadi '+s.ke+'</button>'}).join('')+'</div>'
+   :'<p style="margin:0">Tidak ada satu angka yang cukup diubah. Mohon tinjau kembali beberapa angka pada blok ini.</p>')+
+  '<p class="kecil" style="margin:10px 0 0;color:inherit">Bila memang demikian penilaian Bapak/Ibu, jawaban tetap dapat dikirim'+(WAJIB_LOLOS?' setelah blok ini konsisten.':'.')+'</p></div>'}
+function gambarBlok(b){gambarUrut(b);gambarTanya(b);gambarCR(b)}
+
+/* ======================= RINGKASAN DAN KELUARAN ======================= */
+function identitasLengkap(){return IDENTITAS.every(function(f){return idValid(f[0])})}
+function blokBelumKonsisten(){return BLOK.filter(function(b){var r=cekBlok(b);return r&&!r.lolos})}
+function gambarRingkasan(){
+ var baris='<tr><th>Bagian</th><th>Status</th><th>CR<sup>I</sup></th></tr>';
+ baris+='<tr><td>Identitas</td><td>'+(identitasLengkap()?'<span class="status ok">Lengkap</span>':'<span class="status buruk">Belum lengkap</span>')+'</td><td></td></tr>';
+ BLOK.forEach(function(b){var r=cekBlok(b),st;
+  if(!r)st='<span class="status buruk">Belum lengkap</span>';else st=r.lolos?'<span class="status ok">Lengkap, konsisten</span>':'<span class="status buruk">Lengkap, belum konsisten</span>';
+  baris+='<tr><td>'+b.kode+'</td><td>'+st+'</td><td>'+(r?koma(r.cr)+(r.amb===null?'':' (batas '+koma(r.amb)+')'):'')+'</td></tr>'});
+ var p3=S.p3.filter(function(x){return !p3Kurang(x)}).length;
+ baris+='<tr><td>Bagian 3</td><td>'+(p3===P3.length?'<span class="status ok">Lengkap</span>':'<span class="status buruk">'+p3+' dari '+P3.length+' butir</span>')+'</td><td></td></tr>';
+ $('ringkasan').innerHTML=baris;
+ var w=blokBelumKonsisten();
+ $('peringatanKirim').innerHTML=w.length?'<div class="kotak buruk">'+w.length+' blok belum konsisten: '+w.map(function(b){return b.kode}).join(', ')+'. '+(WAJIB_LOLOS?'Blok tersebut perlu diperbaiki sebelum jawaban dapat dikirim.':'Disarankan diperbaiki terlebih dahulu. Bila tetap dikirim, peneliti mungkin akan menghubungi Bapak/Ibu untuk blok tersebut.')+'</div>':'';
+ var t=teksJawaban();$('teksJawaban').value=t;
+ if(KONTAK.wa){$('tombolWA').hidden=false;$('tombolWA').href='https://wa.me/'+KONTAK.wa+'?text='+encodeURIComponent(t.slice(0,6000))}}
+function dataKirim(tetap){var d={v:VERSI_FORM,sid:S.sid,id:S.id,blk:{},p3:S.p3,kom:S.kom,setuju:S.setuju,tetapKirim:!!tetap};
+ BLOK.forEach(function(b){var st=S.blk[b.id],r=cekBlok(b);d.blk[b.id]={urutan:st.o.map(function(ix){return b.items[ix][0]}),a:st.a,cr:r?r.cr:null}});return d}
+function sidik(){var d=dataKirim(false);delete d.sid;delete d.tetapKirim;return JSON.stringify(d)}
+function teksJawaban(){var L=['KUESIONER PENILAIAN PAKAR (BWM) – Hybrid Offshore PV-Wind Jawa','Peneliti: Adnan Azizi (2305967), Teknik Elektro UPI',''];
+ IDENTITAS.forEach(function(f){L.push(f[1]+': '+(f[0]==='tanggal'?tglIndo(S.id.tanggal):(S.id[f[0]]||'-')))});L.push('');
+ BLOK.forEach(function(b){var st=S.blk[b.id],r=cekBlok(b);L.push('['+b.kode+'] Urutan: '+st.o.map(function(ix,p){return (p+1)+'. '+b.items[ix][0]}).join('; '));
+  pasangan(b.items.length).forEach(function(p){L.push('  '+namaUrut(b,p[0])+' dibanding '+namaUrut(b,p[1])+' = '+(st.a[p[0]+'-'+p[1]]||'-'))});
+  if(r)L.push('  CRᴵ = '+koma(r.cr)+(r.amb===null?'':' (batas '+koma(r.amb)+')'));L.push('')});
+ L.push('[Bagian 3]');P3.forEach(function(p,i){L.push('  '+(i+1)+'. '+p[0]+': '+(S.p3[i].t||'-')+(S.p3[i].u?' ('+S.p3[i].u+')':''))});
+ L.push('','Komentar: '+(S.kom.trim()||'-'),'','--- KODE DATA ---',JSON.stringify(dataKirim(false)));return L.join('\n')}
+
+/* ======================= HALAMAN DAN NAVIGASI ======================= */
+function tampilHalaman(){
+ var nama=HALAMAN[S.hal],semua=document.querySelectorAll('.halaman');
+ Array.prototype.forEach.call(semua,function(h){h.classList.toggle('aktif',h.getAttribute('data-h')===nama)});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'),function(t){t.textContent='Bagian '+(S.hal+1)+' dari '+HALAMAN.length});
+ var b=BLOK.filter(function(x){return x.id===nama})[0];if(b)gambarBlok(b);
+ if(nama==='kirim')gambarRingkasan();
+ $('navigasi').hidden=false;$('tombolKosongkan').hidden=false;
+ $('tombolKembali').hidden=S.hal===0;
+ $('tombolLanjut').textContent=nama==='kirim'?'Kirim':'Berikutnya';
+ $('barKemajuan').style.width=(100*(S.hal+1)/HALAMAN.length)+'%';
+ $('teksKemajuan').textContent='Halaman '+(S.hal+1)+' dari '+HALAMAN.length;
+ window.scrollTo(0,0)}
+function tandaiSalah(id,salah){var el=$(id);if(el)el.classList.toggle('err',!!salah);return salah}
+function periksaHalaman(){
+ var nama=HALAMAN[S.hal],salah=[];
+ if(nama==='identitas')IDENTITAS.forEach(function(f){if(tandaiSalah('kartu-id-'+f[0],!idValid(f[0])))salah.push('kartu-id-'+f[0])});
+ var b=BLOK.filter(function(x){return x.id===nama})[0];
+ if(b){var st=S.blk[b.id];
+  if(tandaiSalah('kartu-urut-'+b.id,!st.ok))salah.push('kartu-urut-'+b.id);
+  else pasangan(b.items.length).forEach(function(p){var id='kartu-'+b.id+'-'+p[0]+'-'+p[1];if(tandaiSalah(id,!st.a[p[0]+'-'+p[1]]))salah.push(id)})}
+ if(nama==='bagian3')S.p3.forEach(function(x,i){$('p3e-'+i).textContent=x.t?'Mohon tuliskan nilai yang Bapak/Ibu usulkan.':'Pertanyaan ini wajib diisi.';if(tandaiSalah('kartu-p3-'+i,p3Kurang(x)))salah.push('kartu-p3-'+i)});
+ if(nama==='kirim'){if(tandaiSalah('kartuSetuju',!S.setuju))salah.push('kartuSetuju')}
+ if(salah.length){$(salah[0]).scrollIntoView({block:'center'});return false}
+ return true}
+function lanjut(){
+ if(!periksaHalaman())return;
+ var nama=HALAMAN[S.hal];
+ if(nama==='kirim'){kirim();return}
+ var b=BLOK.filter(function(x){return x.id===nama})[0],r=b?cekBlok(b):null;
+ if(r&&!r.lolos&&!WAJIB_LOLOS){tanya('Jawaban pada '+b.kode+' belum konsisten. Lanjut ke halaman berikutnya tanpa memperbaiki?',function(){S.hal++;simpan();tampilHalaman()},'Lanjut');return}
+ if(r&&!r.lolos&&WAJIB_LOLOS){$('kartu-cr-'+b.id).scrollIntoView({block:'center'});return}
+ S.hal++;simpan();tampilHalaman()}
+function kembali(){if(S.hal>0){S.hal--;simpan();tampilHalaman()}}
+
+/* Dialog sederhana (pengganti confirm, karena confirm diblokir di beberapa peramban) */
+var aksiDialog=null;
+function tanya(teks,fn,labelYa){$('dialogTeks').textContent=teks;$('dialogYa').textContent=labelYa||'Ya';aksiDialog=fn;$('dialog').classList.add('buka');$('dialogYa').focus()}
+function tutupDialog(){$('dialog').classList.remove('buka');aksiDialog=null}
+
+/* ======================= PENGIRIMAN ======================= */
+var sedangKirim=false;
+function buatSid(){return 'P'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)}
+function kirim(){
+ if(sedangKirim)return;
+ var belum=BLOK.filter(function(b){return !lengkap(b)});
+ if(!identitasLengkap()||belum.length||S.p3.some(p3Kurang)){$('hasilKirim').innerHTML='<div class="card"><div class="kotak buruk">Masih ada isian yang belum lengkap. Lihat ringkasan di atas, lalu gunakan tombol Kembali.</div></div>';return}
+ var w=blokBelumKonsisten();
+ if(w.length&&WAJIB_LOLOS){$('hasilKirim').innerHTML='<div class="card"><div class="kotak buruk">Blok '+w.map(function(b){return b.kode}).join(', ')+' perlu diperbaiki sebelum jawaban dapat dikirim.</div></div>';return}
+ if(w.length&&!kirim.sudahTanya){tanya(w.length+' blok belum konsisten ('+w.map(function(b){return b.kode}).join(', ')+'). Tetap kirim jawaban?',function(){kirim.sudahTanya=true;kirim()},'Tetap kirim');return}
+ kirim.sudahTanya=false;
+ if(!S.sid||(S.terkirim&&S.terkirim.sidik!==sidik()))S.sid=buatSid();simpan();
+ var d=dataKirim(w.length>0),btn=$('tombolLanjut');
+ sedangKirim=true;btn.disabled=true;btn.textContent='Mengirim...';
+ $('hasilKirim').innerHTML='<div class="card"><div class="kotak info">Mengirim jawaban, mohon tunggu.</div></div>';
+ var batas=setTimeout(function(){if(sedangKirim)gagal('Waktu tunggu habis.')},45000);
+ function selesai(h){clearTimeout(batas);if(!sedangKirim)return;sedangKirim=false;btn.disabled=false;btn.textContent='Kirim';
+  if(h&&h.ok){S.terkirim={sid:h.sid||d.sid,waktu:h.waktu||'',sidik:sidik()};simpan();
+   $('hasilKirim').innerHTML='';$('cadangan').hidden=true;
+   $('buktiKirim').textContent='Kode bukti: '+S.terkirim.sid+(S.terkirim.waktu?' (diterima '+S.terkirim.waktu+' WIB)':'');
+   Array.prototype.forEach.call(document.querySelectorAll('.halaman'),function(x){x.classList.toggle('aktif',x.getAttribute('data-h')==='selesai')});
+   $('navigasi').hidden=true;$('tombolKosongkan').hidden=true;window.scrollTo(0,0)}
+  else gagal(h&&h.pesan)}
+ function gagal(p){clearTimeout(batas);sedangKirim=false;btn.disabled=false;btn.textContent='Kirim';
+  $('hasilKirim').innerHTML='<div class="card"><div class="kotak buruk"><b>Jawaban belum terkirim.</b> '+esc(p||'Koneksi terputus atau server tidak merespons.')+' Isian Bapak/Ibu tetap tersimpan di perangkat ini. Silakan tekan Kirim sekali lagi, atau gunakan cadangan di bawah.</div></div>';
+  $('cadangan').hidden=false}
+ if(window.google&&google.script&&google.script.run){google.script.run.withSuccessHandler(selesai).withFailureHandler(function(e){gagal(e&&e.message)}).kirimJawaban(JSON.stringify(d))}
+ else if(ENDPOINT&&window.fetch){
+  /* text/plain agar peramban tidak perlu izin CORS tambahan; Apps Script meneruskan (redirect) ke alamat jawaban */
+  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),redirect:'follow'})
+   .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+   .then(selesai)
+   .catch(function(){gagal('Tidak dapat menghubungi server penyimpan jawaban.')})}
+ else gagal('Halaman ini sedang dibuka sebagai pratinjau, belum terhubung ke Google Apps Script.')}
+
+/* ======================= INTERAKSI ======================= */
+document.addEventListener('click',function(e){
+ var t=e.target.closest?e.target.closest('button'):null;if(!t)return;var d=t.dataset,b,st;
+ if(t.id==='tombolLanjut'){lanjut();return}
+ if(t.id==='tombolKembali'){kembali();return}
+ if(t.id==='dialogYa'){var f=aksiDialog;tutupDialog();if(f)f();return}
+ if(t.id==='dialogTidak'){tutupDialog();return}
+ if(t.id==='tombolKosongkan'){tanya('Hapus semua isian pada formulir ini? Jawaban yang sudah terkirim tidak ikut terhapus.',function(){try{localStorage.removeItem(KUNCI_SIMPAN)}catch(x){}S=kosong();isiUlang();tampilHalaman()},'Hapus');return}
+ if(t.id==='tombolUbah'){S.hal=HALAMAN.length-1;simpan();tampilHalaman();return}
+ if(t.id==='tombolSalin'){var teks=$('teksJawaban').value,ok=function(){$('pesanSalin').textContent='Jawaban sudah disalin. Tempelkan di WhatsApp atau email kepada peneliti.'};
+  var manual=function(){var ta=$('teksJawaban');ta.hidden=false;ta.focus();ta.select();var b2=false;try{b2=document.execCommand('copy')}catch(x){}
+   $('pesanSalin').textContent=b2?'Jawaban sudah disalin.':'Teks jawaban sudah ditandai. Tekan Ctrl+C (atau tahan lalu pilih Salin di ponsel).'};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(teks).then(ok,manual);else manual();return}
+ if(d.geser){b=BLOK.filter(function(x){return x.id===d.b})[0];st=S.blk[b.id];var p=+d.p,q=p+(+d.geser),tmp=st.o[p];st.o[p]=st.o[q];st.o[q]=tmp;
+  if(st.ok||Object.keys(st.a).length){st.ok=false;st.a={}}simpan();gambarBlok(b);
+  var nb=document.querySelector('#kartu-urut-'+b.id+' button[data-p="'+q+'"][data-geser="'+d.geser+'"]:not([disabled])')||document.querySelector('#kartu-urut-'+b.id+' button[data-p="'+q+'"]:not([disabled])');if(nb)nb.focus();return}
+ if(d.konfirmasi){b=BLOK.filter(function(x){return x.id===d.konfirmasi})[0];S.blk[b.id].ok=true;simpan();$('kartu-urut-'+b.id).classList.remove('err');gambarBlok(b);return}
+ if(d.saran){var s=d.saran.split('|');b=BLOK.filter(function(x){return x.id===s[0]})[0];S.blk[b.id].a[s[1]]=+s[2];simpan();gambarTanya(b);gambarCR(b);return}
+});
+function padaIsi(e){var t=e.target,d=t.dataset,b;
+ if(d.id){S.id[d.id]=t.value;simpan();if(idValid(d.id))$('kartu-id-'+d.id).classList.remove('err')}
+ else if(d.b&&t.type==='radio'){b=BLOK.filter(function(x){return x.id===d.b})[0];S.blk[b.id].a[d.k]=+t.value;simpan();
+  var kartu=$('kartu-'+b.id+'-'+d.k);kartu.classList.remove('err');
+  kartu.querySelector('.arti').textContent=artiAngka(+t.value);
+  gambarCR(b)}
+ else if(d.p3!==undefined){S.p3[+d.p3].t=t.value;simpan();if(!p3Kurang(S.p3[+d.p3]))$('kartu-p3-'+d.p3).classList.remove('err')}
+ else if(d.p3u!==undefined){S.p3[+d.p3u].u=t.value;simpan();if(!p3Kurang(S.p3[+d.p3u]))$('kartu-p3-'+d.p3u).classList.remove('err')}
+ else if(t.id==='komentar'){S.kom=t.value;simpan()}
+ else if(t.id==='setuju'){S.setuju=t.checked;simpan();if(t.checked)$('kartuSetuju').classList.remove('err')}}
+document.addEventListener('input',padaIsi);
+document.addEventListener('change',function(e){if(e.target.type==='radio'||e.target.type==='checkbox')padaIsi(e)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tutupDialog()});
+
+/* Isi ulang kolom dari data tersimpan */
+function isiUlang(){
+ IDENTITAS.forEach(function(f){$('id-'+f[0]).value=S.id[f[0]]||''});
+ P3.forEach(function(_,i){Array.prototype.forEach.call(document.querySelectorAll('input[name="p3-'+i+'"]'),function(r){r.checked=r.value===S.p3[i].t});$('p3u-'+i).value=S.p3[i].u||''});
+ $('komentar').value=S.kom;$('setuju').checked=S.setuju;$('hasilKirim').innerHTML='';$('cadangan').hidden=true;
+ Array.prototype.forEach.call(document.querySelectorAll('.card.err'),function(c){c.classList.remove('err')})}
+
+muat();isiUlang();tampilHalaman();
+})();
+</script>
+</body>
+</html>
