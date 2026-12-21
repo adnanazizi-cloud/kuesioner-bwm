@@ -128,6 +128,37 @@ textarea.isian{max-width:none;min-height:70px;resize:vertical}
 body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60' viewBox='0 0 240 60'%3E%3Cpath d='M0 30 Q30 18 60 30 T120 30 T180 30 T240 30' fill='none' stroke='%23d3e6ec' stroke-width='2'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:left bottom;background-attachment:fixed}
 @media(max-width:560px){.sampul{height:120px}}
 @media(max-width:560px){.kemajuan{flex:1 1 100%;justify-content:flex-start;order:3}.kemajuan span{white-space:nowrap}.kemajuan .bar{width:110px}}
+
+/* gambar penjelasan (gform-4) */
+figure{margin:16px 0 6px}
+figcaption{font-size:13px;color:var(--abu);margin-top:6px;line-height:1.45}
+.gbr svg{display:block;width:100%;height:auto}
+.gbr svg.lebar{max-width:520px;margin:0 auto}
+.gbr text{font-family:Roboto,Arial,Helvetica,sans-serif}
+.alur{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;padding:0;list-style:none}
+.langkah{border:1px solid var(--garis);border-radius:8px;padding:10px 8px 12px;text-align:center;font-size:13px;line-height:1.4;background:#fff}
+.langkah svg{width:64px;height:64px;display:block;margin:0 auto 6px}
+.langkah .nom{display:block;font-weight:700;color:var(--tema);margin-bottom:2px}
+.langkah.aktif{border:2px solid var(--tema);background:var(--tema2)}
+.langkah.aktif .disini{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#fff;background:var(--tema);border-radius:10px;padding:1px 8px}
+.duazona{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zonak{border:1px solid var(--garis);border-radius:8px;padding:10px 12px;background:#fff}
+.zonak svg{width:100%;height:auto;display:block;margin-bottom:6px}
+.zonak table{font-size:13px}.zonak td{padding:4px 2px}
+.tigagrafik{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tigagrafik figure{margin:0;border:1px solid var(--garis);border-radius:8px;padding:8px 8px 10px;background:#fff}
+.tabelcontoh td,.tabelcontoh th{text-align:center}
+@media (max-width:640px){
+ .alur{grid-template-columns:1fr 1fr}
+ .tigagrafik{grid-template-columns:1fr}
+ .duazona{grid-template-columns:1fr}
+ .tigagrafik svg{max-width:300px;margin:0 auto}
+ .tabelzona tr:first-child{display:none}
+ .tabelzona tr{display:block;border-bottom:1px solid var(--garis);padding:8px 0}
+ .tabelzona td{display:block;border:0;padding:1px 0}
+ .tabelzona td:nth-child(3){color:var(--abu);font-size:13px}
+ .tabelzona td:nth-child(3)::before{content:"Lebih baik bila: "}
+}
 </style>
 </head>
 <body>
@@ -236,7 +267,72 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 <!-- ===================== HALAMAN 10: BAGIAN 3 ===================== -->
 <section class="halaman" data-h="bagian3">
  <div class="tab" data-tab></div>
- <div class="card kepala"><h2>Bagian 3. Tanggapan atas nilai batas</h2><p class="ket" style="margin:0">Nilai berikut ditetapkan peneliti, sebagian berdasarkan jurnal. Mohon pilih tanggapan Bapak/Ibu. Bila tidak setuju, tuliskan nilai yang Bapak/Ibu usulkan.</p></div>
+ <div class="card kepala"><h2>Bagian 3. Tanggapan atas nilai batas</h2>
+  <p style="margin:6px 0 8px"><b>Apa yang dimaksud nilai batas?</b> Agar kriteria yang satuannya berbeda (m/s, km, m) dapat digabungkan, setiap kriteria diubah menjadi <b>skor 0 sampai 1</b>: 1 = sangat sesuai, 0 = tidak sesuai. Di antara dua batas, skor naik atau turun secara bertahap.</p>
+
+  <figure class="gbr">
+   <svg class="lebar" viewBox="0 0 360 215" role="img" aria-label="Grafik skor kecepatan angin: 0 sampai 4 m/s, naik ke 1 pada 6 m/s">
+    <rect width="360" height="215" fill="#fff"/>
+    <g stroke="#dadce0"><path d="M50 30H340M50 100H340"/></g>
+    <path d="M50 170H340M50 170V22" stroke="#5f6368" stroke-width="1.2"/>
+    <g stroke="#0b5d7a" stroke-dasharray="4 3" stroke-width="1"><path d="M146.7 170V30M243.3 170V30"/></g>
+    <path d="M50 170H146.7L243.3 30H340" fill="none" stroke="#0b5d7a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M195 170V100H50" fill="none" stroke="#e8a317" stroke-width="1.2" stroke-dasharray="2 3"/>
+    <circle cx="195" cy="100" r="5" fill="#e8a317" stroke="#fff" stroke-width="1.5"/>
+    <rect x="201" y="106" width="104" height="18" rx="3" fill="#fff"/><text x="205" y="119" font-size="12" fill="#202124">5 m/s → skor 0,5</text>
+    <g font-size="12" fill="#5f6368" text-anchor="middle"><text x="50" y="186">2</text><text x="98.3" y="186">3</text><text x="146.7" y="186">4</text><text x="195" y="186">5</text><text x="243.3" y="186">6</text><text x="291.7" y="186">7</text><text x="340" y="186">8</text></g>
+    <text x="195" y="206" font-size="12" fill="#5f6368" text-anchor="middle">Kecepatan angin (m/s)</text>
+    <g font-size="12" fill="#5f6368" text-anchor="end"><text x="44" y="174">0</text><text x="44" y="104">0,5</text><text x="44" y="34">1</text></g>
+    <text x="14" y="100" font-size="12" fill="#5f6368" text-anchor="middle" transform="rotate(-90 14 100)">Skor</text>
+    <g font-size="11" fill="#0b5d7a" text-anchor="middle"><text x="146.7" y="20">batas bawah</text><text x="250" y="20">batas atas</text></g>
+   </svg>
+   <figcaption>Gambar 3. Contoh skor kecepatan angin (batas 4 dan 6 m/s). Di bawah 4 m/s skor 0, di atas 6 m/s skor 1, di antaranya naik bertahap.</figcaption>
+  </figure>
+
+  <p style="margin:14px 0 6px">Bentuk skornya berbeda menurut sifat kriteria:</p>
+  <div class="tigagrafik gbr">
+   <figure>
+    <svg viewBox="0 0 200 145" role="img" aria-label="Skor jarak gardu induk: 1 sampai 25 km, turun ke 0 pada 100 km">
+     <path d="M30 110H190M30 110V16" stroke="#5f6368"/>
+     <g stroke="#0b5d7a" stroke-dasharray="3 3"><path d="M62 110V20M158 110V20"/></g>
+     <path d="M30 20H62L158 110H190" fill="none" stroke="#0b5d7a" stroke-width="2.5" stroke-linejoin="round"/>
+     <g font-size="10" fill="#5f6368" text-anchor="middle"><text x="62" y="123">25</text><text x="158" y="123">100</text><text x="110" y="138">Jarak gardu induk (km)</text></g>
+     <g font-size="10" fill="#5f6368" text-anchor="end"><text x="25" y="113">0</text><text x="25" y="23">1</text></g>
+    </svg>
+    <figcaption><b>Makin kecil makin baik.</b> Jarak ke gardu induk: skor 1 bila ≤25 km, 0 bila ≥100 km.</figcaption>
+   </figure>
+   <figure>
+    <svg viewBox="0 0 200 145" role="img" aria-label="Skor kedalaman: naik dari 0 m ke 10 m, puncak 10 sampai 50 m, turun ke 0 pada 200 m">
+     <path d="M30 110H190M30 110V16" stroke="#5f6368"/>
+     <g stroke="#0b5d7a" stroke-dasharray="3 3"><path d="M38 110V20M70 110V20"/></g>
+     <path d="M30 110L38 20H70L190 110" fill="none" stroke="#0b5d7a" stroke-width="2.5" stroke-linejoin="round"/>
+     <g font-size="10" fill="#5f6368" text-anchor="middle"><text x="38" y="123">10</text><text x="70" y="123">50</text><text x="190" y="123">200</text><text x="110" y="138">Kedalaman laut (m)</text></g>
+     <g font-size="10" fill="#5f6368" text-anchor="end"><text x="25" y="113">0</text><text x="25" y="23">1</text></g>
+    </svg>
+    <figcaption><b>Ada rentang terbaik.</b> Kedalaman: skor 1 pada 10–50 m, menurun ke arah 0 m dan 200 m.</figcaption>
+   </figure>
+   <figure>
+    <svg viewBox="0 0 200 145" role="img" aria-label="Skor jalur penangkapan ikan: IA 0,1; IB 0,2; II 0,5; III 1">
+     <path d="M30 110H190M30 110V16" stroke="#5f6368"/>
+     <g fill="#4f9bb7"><rect x="40" y="101" width="26" height="9"/><rect x="78" y="92" width="26" height="18"/><rect x="116" y="65" width="26" height="45"/></g>
+     <rect x="154" y="20" width="26" height="90" fill="#0b5d7a"/>
+     <g font-size="10" fill="#202124" text-anchor="middle"><text x="53" y="97">0,1</text><text x="91" y="88">0,2</text><text x="129" y="61">0,5</text><text x="167" y="16">1</text></g>
+     <g font-size="10" fill="#5f6368" text-anchor="middle"><text x="53" y="123">IA</text><text x="91" y="123">IB</text><text x="129" y="123">II</text><text x="167" y="123">III</text><text x="110" y="138">Jalur penangkapan ikan</text></g>
+     <g font-size="10" fill="#5f6368" text-anchor="end"><text x="25" y="113">0</text><text x="25" y="23">1</text></g>
+    </svg>
+    <figcaption><b>Skor kategori.</b> Jalur penangkapan ikan: makin dekat ke wilayah nelayan kecil, skor makin kecil.</figcaption>
+   </figure>
+  </div>
+
+  <p style="margin:14px 0 6px"><b>Skor kategori</b> (kawasan militer, jalur penangkapan ikan, wilayah kerja migas) menunjukkan besarnya hambatan perizinan atau konflik pemanfaatan ruang, <b>bukan larangan mutlak</b>. Wilayah yang benar-benar dilarang, misalnya kawasan konservasi, alur pelayaran resmi, serta kabel dan pipa bawah laut, sudah dikeluarkan sejak awal dan tidak ditanyakan di sini.</p>
+  <p style="margin:0 0 4px"><b>Cara menjawab</b></p>
+  <table>
+   <tr><td style="width:110px"><b>Setuju</b></td><td>Nilai tersebut sudah wajar untuk perairan Jawa.</td></tr>
+   <tr><td><b>Tidak setuju</b></td><td>Mohon tuliskan nilai yang Bapak/Ibu usulkan, misalnya "batas bawah 3,5 m/s" atau "Jalur II cukup 0,3".</td></tr>
+   <tr><td><b>Tidak tahu</b></td><td>Bila butir tersebut di luar bidang keahlian Bapak/Ibu. Pilihan ini wajar dan tidak mengurangi nilai jawaban.</td></tr>
+  </table>
+  <p class="ket" style="margin:10px 0 0">Nilai-nilai berikut ditetapkan peneliti, sebagian besar berdasarkan jurnal penelitian sejenis.</p>
+ </div>
  <div id="kartuP3"></div>
  <div class="card">
   <p class="q">Komentar umum</p>
@@ -287,6 +383,62 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 <p class="kaki">Kuesioner penelitian skripsi · Adnan Azizi · Teknik Elektro UPI</p>
 </div>
 
+<template id="penjelasanB2">
+ <p class="q" style="margin-bottom:4px">Apa bedanya dengan Bagian 1?</p>
+ <p style="margin:0 0 8px">Pada Bagian 1, Bapak/Ibu menilai kriteria untuk memberi nilai pada <b>setiap kotak 1 km × 1 km</b> di perairan Jawa. Kotak-kotak bernilai tinggi yang saling berdekatan kemudian digabung menjadi beberapa <b>zona kandidat</b> (luas minimal 25 km², semuanya di luar wilayah larangan).</p>
+ <p style="margin:0">Pada bagian ini zona-zona kandidat tersebut <b>diperingkat</b>. Karena semua zona sudah tergolong baik, yang dicari adalah zona terbaik di antara yang baik. Itulah sebabnya beberapa kriteria muncul lagi, ditambah dua kriteria yang hanya berlaku untuk zona: luas zona dan konsistensi zona.</p>
+
+ <figure class="gbr">
+  <ol class="alur">
+   <li class="langkah">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="0" y="0" width="64" height="64" rx="8" fill="#d7eaf1"/><path d="M0 50 q8-5 16 0 t16 0 t16 0 t16 0 V64 H0z" fill="#a9cfdd"/><g stroke="#0b5d7a" stroke-width="1" fill="none"><path d="M12 12h40v40H12z"/><path d="M22 12v40M32 12v40M42 12v40M12 22h40M12 32h40M12 42h40"/></g></svg>
+    <span class="nom">1</span>Laut dibagi menjadi kotak 1 km × 1 km
+   </li>
+   <li class="langkah">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="0" y="0" width="64" height="64" rx="8" fill="#d7eaf1"/><g stroke="#fff" stroke-width="1"><rect x="12" y="12" width="10" height="10" fill="#9ccbdc"/><rect x="22" y="12" width="10" height="10" fill="#4f9bb7"/><rect x="32" y="12" width="10" height="10" fill="#0b5d7a"/><rect x="42" y="12" width="10" height="10" fill="#4f9bb7"/><rect x="12" y="22" width="10" height="10" fill="#c3e0ea"/><rect x="22" y="22" width="10" height="10" fill="#0b5d7a"/><rect x="32" y="22" width="10" height="10" fill="#0b5d7a"/><rect x="42" y="22" width="10" height="10" fill="#9ccbdc"/><rect x="12" y="32" width="10" height="10" fill="#c3e0ea"/><rect x="22" y="32" width="10" height="10" fill="#4f9bb7"/><rect x="32" y="32" width="10" height="10" fill="#9ccbdc"/><rect x="42" y="32" width="10" height="10" fill="#c3e0ea"/><rect x="12" y="42" width="10" height="10" fill="#9ccbdc"/><rect x="22" y="42" width="10" height="10" fill="#c3e0ea"/><rect x="32" y="42" width="10" height="10" fill="#c3e0ea"/><rect x="42" y="42" width="10" height="10" fill="#4f9bb7"/></g></svg>
+    <span class="nom">2</span>Setiap kotak diberi nilai memakai bobot Bagian 1
+   </li>
+   <li class="langkah">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="0" y="0" width="64" height="64" rx="8" fill="#d7eaf1"/><g stroke="#fff" stroke-width="1" fill="#c3e0ea"><path d="M12 12h40v40H12z"/></g><path d="M22 12h20v10h0v10H22z" fill="#0b5d7a" opacity=".85"/><path d="M21 11h22v22H21z" fill="none" stroke="#e8a317" stroke-width="2.5" stroke-dasharray="4 2"/><path d="M42 44h10v8H42z" fill="#4f9bb7"/><text x="32" y="60" text-anchor="middle" font-size="7" fill="#0b5d7a">zona</text></svg>
+    <span class="nom">3</span>Kotak bernilai tinggi yang berdekatan digabung menjadi zona kandidat
+   </li>
+   <li class="langkah aktif">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="0" y="0" width="64" height="64" rx="8" fill="#fff"/><rect x="24" y="18" width="16" height="36" fill="#0b5d7a"/><rect x="8" y="30" width="16" height="24" fill="#4f9bb7"/><rect x="40" y="38" width="16" height="16" fill="#9ccbdc"/><g font-size="10" font-weight="700" text-anchor="middle" fill="#fff"><text x="32" y="32">1</text><text x="16" y="44">2</text><text x="48" y="50">3</text></g><path d="M4 54h56" stroke="#5f6368"/></svg>
+    <span class="nom">4</span>Zona kandidat diperingkat memakai bobot halaman ini<br><span class="disini">Bagian ini</span>
+   </li>
+  </ol>
+  <figcaption>Gambar 1. Urutan proses: bobot Bagian 1 dipakai pada langkah 2, bobot halaman ini dipakai pada langkah 4.</figcaption>
+ </figure>
+
+ <p class="q" style="margin:16px 0 4px">Arti ketujuh kriteria untuk zona</p>
+ <p class="ket" style="margin:0 0 6px">Nilai setiap zona adalah nilai tengah (median) dari semua kotak di dalam zona.</p>
+ <table class="tabelzona">
+  <tr><th>Kriteria</th><th>Arti untuk zona</th><th>Lebih baik bila</th></tr>
+  <tr><td><b>Kecepatan angin</b></td><td>Kecepatan angin tengah di zona (m/s)</td><td>makin kencang</td></tr>
+  <tr><td><b>Radiasi matahari</b></td><td>Radiasi tahunan tengah di zona (kWh/m²)</td><td>makin tinggi</td></tr>
+  <tr><td><b>Komplementaritas angin–surya</b></td><td>Seberapa sering angin kuat saat matahari lemah, dan sebaliknya</td><td>makin saling melengkapi</td></tr>
+  <tr><td><b>Kedalaman laut</b></td><td>Kedalaman tengah di zona (m)</td><td>makin dangkal (fondasi lebih murah)</td></tr>
+  <tr><td><b>Jarak ke gardu induk</b></td><td>Jarak dari zona ke gardu induk terdekat (km)</td><td>makin dekat</td></tr>
+  <tr><td><b>Luas zona</b></td><td>Luas wilayah zona (km²): ruang untuk menempatkan turbin dan panel</td><td>makin luas</td></tr>
+  <tr><td><b>Konsistensi zona</b></td><td>Persentase wilayah zona yang tetap termasuk 10% terbaik walaupun cara pembobotan diganti (bobot pakar, bobot dari jurnal, bobot sama rata, dan bobot berbasis data)</td><td>makin tinggi (rekomendasi makin dapat diandalkan)</td></tr>
+ </table>
+
+ <figure class="gbr">
+  <div class="duazona">
+   <div class="zonak">
+    <svg viewBox="0 0 200 90" aria-hidden="true"><rect width="200" height="90" rx="6" fill="#d7eaf1"/><path d="M0 0h200v14q-30 6-60 2t-70 4T0 16z" fill="#e9e3cf"/><g transform="translate(18 6)"><rect x="-6" y="-2" width="12" height="9" fill="#5f6368"/><text x="10" y="6" font-size="8" fill="#202124">gardu induk</text></g><path d="M150 50l14-6 10 8-6 12-14 0z" fill="#0b5d7a" stroke="#e8a317" stroke-width="1.5"/><path d="M24 14L150 52" stroke="#5f6368" stroke-dasharray="3 3"/><text x="88" y="28" font-size="8" fill="#5f6368">70 km</text><text x="160" y="80" font-size="10" font-weight="700" text-anchor="middle" fill="#0b5d7a">Zona A</text></svg>
+    <table><tr><td>Angin</td><td><b>5,8 m/s</b></td></tr><tr><td>Jarak gardu induk</td><td>70 km</td></tr><tr><td>Luas</td><td>40 km²</td></tr></table>
+   </div>
+   <div class="zonak">
+    <svg viewBox="0 0 200 90" aria-hidden="true"><rect width="200" height="90" rx="6" fill="#d7eaf1"/><path d="M0 0h200v14q-30 6-60 2t-70 4T0 16z" fill="#e9e3cf"/><g transform="translate(18 6)"><rect x="-6" y="-2" width="12" height="9" fill="#5f6368"/><text x="10" y="6" font-size="8" fill="#202124">gardu induk</text></g><path d="M30 34l40-8 46 6 18 20-22 22-50 2-30-14z" fill="#4f9bb7" stroke="#e8a317" stroke-width="1.5"/><path d="M24 14L40 34" stroke="#5f6368" stroke-dasharray="3 3"/><text x="38" y="24" font-size="8" fill="#5f6368">20 km</text><text x="80" y="56" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">Zona B</text></svg>
+    <table><tr><td>Angin</td><td>5,2 m/s</td></tr><tr><td>Jarak gardu induk</td><td><b>20 km</b></td></tr><tr><td>Luas</td><td><b>300 km²</b></td></tr></table>
+   </div>
+  </div>
+  <figcaption>Gambar 2. Contoh (bukan data sebenarnya). Zona A anginnya lebih kencang, Zona B lebih dekat ke gardu induk dan lebih luas. Zona mana yang lebih direkomendasikan bergantung pada seberapa penting setiap kriteria menurut Bapak/Ibu.</figcaption>
+ </figure>
+ <p class="ket" style="margin:8px 0 0">Cara mengisi sama seperti Bagian 1: urutkan dahulu, lalu jawab perbandingannya.</p>
+</template>
+
 <!-- Dialog konfirmasi -->
 <div class="dialog" id="dialog" role="dialog" aria-modal="true">
  <div class="card"><p id="dialogTeks" style="margin-bottom:16px"></p>
@@ -301,7 +453,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 /* ======================= PENGATURAN PENELITI ======================= */
 var KONTAK = { wa: '', email: '' };   // contoh wa: '6281234567890' (tanpa + dan tanpa 0 di depan)
 var WAJIB_LOLOS = false;              // true = blok yang belum konsisten tidak bisa dikirim (samakan dengan Code.gs)
-var VERSI_FORM = 'gform-3';
+var VERSI_FORM = 'gform-4';
 /* Alamat Apps Script untuk halaman yang dipasang di luar Google (GitHub Pages).
    Isi dengan URL aplikasi web yang berakhiran /exec. Bila halaman dibuka langsung dari Apps Script, biarkan kosong. */
 var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzXmW_Cj4QXYP1-Gtu8HsK_QpCsKLg6tOE8TWeY_kxe_cW7mYNun6ukm6R6cu94WC9bAQ/exec';
@@ -337,10 +489,10 @@ var BLOK = [
  {id:'b1d',bagian:1,kode:'Blok 1.D',judul:'Kelompok regulasi dan pemanfaatan ruang',tanya:'Di dalam kelompok regulasi dan pemanfaatan ruang, seberapa penting ketiga kriteria berikut?',
   items:[['Kawasan militer','Wilayah pertahanan, bekas ranjau, area latihan'],['Jalur penangkapan ikan','Potensi konflik dengan nelayan kecil'],['Wilayah kerja migas','Perlu koordinasi dengan kegiatan migas']]},
  {id:'b2',bagian:2,kode:'Blok 2',judul:'Kriteria untuk memeringkat zona kandidat',
-  tanya:'Dari peta akan diperoleh beberapa zona kandidat yang semuanya layak. Untuk menentukan zona yang paling direkomendasikan, seberapa penting ketujuh kriteria berikut? Nilai setiap zona adalah nilai tengah di dalam zona.',
+  tanya:'Untuk menentukan zona kandidat yang paling direkomendasikan, seberapa penting ketujuh kriteria berikut?',
   items:[['Kecepatan angin','m/s, makin kencang makin baik'],['Radiasi matahari','kWh/m² per tahun, makin tinggi makin baik'],['Komplementaritas angin–surya','makin saling melengkapi makin baik'],['Kedalaman laut','m, makin dangkal makin baik (fondasi lebih murah)'],['Jarak ke gardu induk','km, makin dekat makin baik'],['Luas zona','km², makin luas makin baik (ruang untuk turbin dan panel)'],['Konsistensi zona','%, makin tinggi makin baik: zona tetap unggul walau cara pembobotan diganti']]}];
 var P3 = [
- ['Skor kawasan militer (0 = sangat tidak sesuai, 1 = tanpa hambatan)','Wilayah pertahanan 0,4; bekas ranjau 0,5; area latihan 0,6; di luar kawasan 1'],
+ ['Skor kawasan militer','Wilayah pertahanan 0,4; bekas ranjau 0,5; area latihan 0,6; di luar kawasan 1'],
  ['Skor jalur penangkapan ikan','Jalur IA 0,1; Jalur IB 0,2; Jalur II 0,5; Jalur III 1'],
  ['Skor wilayah kerja migas','Wilayah produksi 0,5; wilayah eksplorasi 0,8; di luar wilayah kerja 1'],
  ['Batas penilaian kecepatan angin','Tidak sesuai ≤4 m/s; sangat sesuai ≥6 m/s'],
@@ -432,6 +584,8 @@ $('wadahBlok').innerHTML=BLOK.map(function(b){
   '<div class="card kepala"><h2>Bagian '+b.bagian+'. '+b.kode+': '+esc(b.judul)+'</h2><p class="ket" style="margin:0">'+esc(b.tanya)+'</p></div>'+
   '<div class="card" id="kartu-urut-'+b.id+'"></div><div id="tanya-'+b.id+'"></div>'+
   '<div class="card" id="kartu-cr-'+b.id+'"></div></section>'}).join('');
+
+(function(){var t=$('penjelasanB2'),k=document.querySelector('[data-h="b2"] .kepala');if(t&&k)k.insertAdjacentHTML('afterend','<div class="card">'+t.innerHTML+'</div>')})();
 
 /* ======================= TAMPILAN BLOK ======================= */
 function artiAngka(v){return 'Pilihan: '+v+' ('+SKALA[v-1][1].toLowerCase()+')'}
