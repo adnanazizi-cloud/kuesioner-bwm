@@ -453,7 +453,7 @@ figcaption{font-size:13px;color:var(--abu);margin-top:6px;line-height:1.45}
 /* ======================= PENGATURAN PENELITI ======================= */
 var KONTAK = { wa: '', email: '' };   // contoh wa: '6281234567890' (tanpa + dan tanpa 0 di depan)
 var WAJIB_LOLOS = false;              // true = blok yang belum konsisten tidak bisa dikirim (samakan dengan Code.gs)
-var VERSI_FORM = 'gform-5';
+var VERSI_FORM = 'gform-5.1';
 /* Alamat Apps Script untuk halaman yang dipasang di luar Google (GitHub Pages).
    Isi dengan URL aplikasi web yang berakhiran /exec. Bila halaman dibuka langsung dari Apps Script, biarkan kosong. */
 var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzXmW_Cj4QXYP1-Gtu8HsK_QpCsKLg6tOE8TWeY_kxe_cW7mYNun6ukm6R6cu94WC9bAQ/exec';
@@ -498,7 +498,7 @@ var P3 = [
  ['Batas penilaian kecepatan angin','Tidak sesuai ≤4 m/s; sangat sesuai ≥6 m/s'],
  ['Batas jarak ke gardu induk','Sangat sesuai ≤25 km; tidak sesuai ≥100 km'],
  ['Batas jarak ke pelabuhan','Sangat sesuai ≤10 km; tidak sesuai ≥300 km'],
- ['Batas jenis fondasi turbin','Fondasi tetap ≤60 m; fondasi terapung >60–200 m'],
+ ['Batas kedalaman laut untuk jenis fondasi turbin','Kedalaman laut ≤60 m memakai fondasi tetap (tertanam di dasar laut); kedalaman laut >60–200 m memakai fondasi terapung (ditambatkan ke dasar laut); laut yang lebih dalam dari 200 m tidak dipakai'],
  ['Jarak aman dari alur pelayaran resmi','1 km (laut di dalam jarak ini tidak dipakai)'],
  ['Batas kepadatan lalu lintas kapal','Skor 1 bila ≤1.000 sinyal posisi kapal (AIS) per sel ±500 m selama 2015–2021; skor 0 bila ≥±5,6 juta sinyal (setara jalur pelayaran utama); di antaranya menurun bertahap pada skala logaritmik']];
 var TANGGAPAN = ['Setuju','Tidak setuju','Tidak tahu'];
