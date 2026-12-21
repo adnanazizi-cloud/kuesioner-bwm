@@ -210,7 +210,7 @@ figcaption{font-size:13px;color:var(--abu);margin-top:6px;line-height:1.45}
    <tr><th>Bagian</th><th>Isi</th><th>Jumlah isian</th><th>Perkiraan waktu</th></tr>
    <tr><td>1</td><td>Tingkat kepentingan 12 kriteria lokasi (5 blok)</td><td>17 angka</td><td>15 menit</td></tr>
    <tr><td>2</td><td>Tingkat kepentingan 7 kriteria untuk memeringkat zona</td><td>11 angka</td><td>8 menit</td></tr>
-   <tr><td>3</td><td>Tanggapan atas nilai batas yang dipakai peneliti</td><td>8 butir</td><td>7 menit</td></tr>
+   <tr><td>3</td><td>Tanggapan atas nilai batas yang dipakai peneliti</td><td>9 butir</td><td>7 menit</td></tr>
   </table></div>
   <p class="ket" style="margin-top:12px">Isian tersimpan sementara di peramban perangkat ini. Bila halaman tertutup, Bapak/Ibu dapat melanjutkan pengisian dari perangkat dan peramban yang sama.</p>
  </div>
@@ -453,7 +453,7 @@ figcaption{font-size:13px;color:var(--abu);margin-top:6px;line-height:1.45}
 /* ======================= PENGATURAN PENELITI ======================= */
 var KONTAK = { wa: '', email: '' };   // contoh wa: '6281234567890' (tanpa + dan tanpa 0 di depan)
 var WAJIB_LOLOS = false;              // true = blok yang belum konsisten tidak bisa dikirim (samakan dengan Code.gs)
-var VERSI_FORM = 'gform-4';
+var VERSI_FORM = 'gform-5';
 /* Alamat Apps Script untuk halaman yang dipasang di luar Google (GitHub Pages).
    Isi dengan URL aplikasi web yang berakhiran /exec. Bila halaman dibuka langsung dari Apps Script, biarkan kosong. */
 var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzXmW_Cj4QXYP1-Gtu8HsK_QpCsKLg6tOE8TWeY_kxe_cW7mYNun6ukm6R6cu94WC9bAQ/exec';
@@ -499,7 +499,8 @@ var P3 = [
  ['Batas jarak ke gardu induk','Sangat sesuai ≤25 km; tidak sesuai ≥100 km'],
  ['Batas jarak ke pelabuhan','Sangat sesuai ≤10 km; tidak sesuai ≥300 km'],
  ['Batas jenis fondasi turbin','Fondasi tetap ≤60 m; fondasi terapung >60–200 m'],
- ['Jarak aman dari alur pelayaran resmi','1 km (laut di dalam jarak ini tidak dipakai)']];
+ ['Jarak aman dari alur pelayaran resmi','1 km (laut di dalam jarak ini tidak dipakai)'],
+ ['Batas kepadatan lalu lintas kapal','Skor 1 bila ≤1.000 sinyal posisi kapal (AIS) per sel ±500 m selama 2015–2021; skor 0 bila ≥±5,6 juta sinyal (setara jalur pelayaran utama); di antaranya menurun bertahap pada skala logaritmik']];
 var TANGGAPAN = ['Setuju','Tidak setuju','Tidak tahu'];
 
 /* Batas CRᴵ Liang dkk. (2020): baris = jumlah kriteria n, kolom = a_BW (3..9) */
